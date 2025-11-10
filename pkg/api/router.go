@@ -1,29 +1,33 @@
 package api
 
 import (
-	"net/http"
 	"log"
+	"net/http"
 
 	"github.com/gorilla/mux"
 )
 
-func (s*APIServer) SetupRouter() *mux.Router {
+func (s *APIServer) SetupRouter() *mux.Router {
 	router := mux.NewRouter()
-
+	
 	router.Use(loggingMiddleware)
 	router.Use(corsMiddleware)
-
+	
 	router.HandleFunc("/health", s.HealthCheck).Methods("GET")
-
+	
 	router.HandleFunc("/blockchain", s.GetBlockchain).Methods("GET")
 	router.HandleFunc("/blockchain/latest", s.GetLatestBlock).Methods("GET")
 	router.HandleFunc("/blockchain/validate", s.ValidateBlockchain).Methods("GET")
 	router.HandleFunc("/blockchain/stats", s.GetStats).Methods("GET")
-
+	
 	router.HandleFunc("/blocks/{index}", s.GetBlockByIndex).Methods("GET")
-
+	
 	router.HandleFunc("/mine", s.MineBlock).Methods("POST")
-
+	
+	router.HandleFunc("/peers", s.GetPeers).Methods("GET")
+	router.HandleFunc("/peers/connect", s.ConnectToPeer).Methods("POST")
+	router.HandleFunc("/node/info", s.GetNodeInfo).Methods("GET")
+	
 	return router
 }
 
