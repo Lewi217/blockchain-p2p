@@ -23,14 +23,14 @@ type MineRequest struct {
 	Data string `json:"data"`
 }
 
-// NewAPIServer creates a new API server
+
 func NewAPIServer(bc *blockchain.Blockchain) *APIServer {
 	return &APIServer{
 		Blockchain: bc,
 	}
 }
 
-// GetBlockchain returns the entire blockchain
+
 func (s *APIServer) GetBlockchain(w http.ResponseWriter, r *http.Request) {
 	blocks := s.Blockchain.GetBlocks()
 	
@@ -46,7 +46,7 @@ func (s *APIServer) GetBlockchain(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(response)
 }
 
-// GetLatestBlock returns the latest block
+
 func (s *APIServer) GetLatestBlock(w http.ResponseWriter, r *http.Request) {
 	latestBlock := s.Blockchain.GetLatestBlock()
 	
@@ -70,7 +70,7 @@ func (s *APIServer) GetLatestBlock(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(response)
 }
 
-// GetBlockByIndex returns a specific block by its index
+
 func (s *APIServer) GetBlockByIndex(w http.ResponseWriter, r *http.Request) {
 	vars := mux.Vars(r)
 	indexStr := vars["index"]
@@ -109,7 +109,7 @@ func (s *APIServer) GetBlockByIndex(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(response)
 }
 
-// MineBlock mines a new block with the provided data
+
 func (s *APIServer) MineBlock(w http.ResponseWriter, r *http.Request) {
 	var req MineRequest
 	
@@ -136,7 +136,7 @@ func (s *APIServer) MineBlock(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	
-	// Mine the block
+
 	block, err := s.Blockchain.AddBlock(req.Data)
 	if err != nil {
 		response := Response{
@@ -160,7 +160,7 @@ func (s *APIServer) MineBlock(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(response)
 }
 
-// ValidateBlockchain validates the entire blockchain
+
 func (s *APIServer) ValidateBlockchain(w http.ResponseWriter, r *http.Request) {
 	isValid := s.Blockchain.IsValid()
 	
@@ -182,7 +182,7 @@ func (s *APIServer) ValidateBlockchain(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(response)
 }
 
-// GetStats returns blockchain statistics
+
 func (s *APIServer) GetStats(w http.ResponseWriter, r *http.Request) {
 	blocks := s.Blockchain.GetBlocks()
 	latestBlock := s.Blockchain.GetLatestBlock()
@@ -201,7 +201,7 @@ func (s *APIServer) GetStats(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(response)
 }
 
-// HealthCheck endpoint
+
 func (s *APIServer) HealthCheck(w http.ResponseWriter, r *http.Request) {
 	response := Response{
 		Success: true,
